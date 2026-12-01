@@ -1,6 +1,6 @@
 {
  "source": "https://hilolnashr.uz/shayx-kitoblari-uz",
- "site_total": 237,
+ "site_total": 235,
  "author": {
   "uz": "Shayx Muhammad Sodiq Muhammad Yusuf",
   "en": "Shaykh Muhammad Sodiq Muhammad Yusuf",
@@ -43,38 +43,6 @@
   }
  },
  "books": [
-  {
-   "id": "din-nasihatdir",
-   "title": "Дин – насиҳатдир",
-   "title_latn": "Din – nasihatdir",
-   "url": "https://hilolnashr.uz/shayx-kitoblari-uz/din-nasihatdir",
-   "lang": "uz-cyrl",
-   "kind": "book",
-   "series": null,
-   "author": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф Номи : Дин насийхатдир",
-   "translator": null,
-   "publisher": "\"Sharq\" нашриёти",
-   "years": [
-    2006
-   ],
-   "first_year": 2006,
-   "latest_year": 2006,
-   "year_text": "2006 йил",
-   "pages": 144,
-   "isbn": null,
-   "weight_kg": 0.18,
-   "format": "84×108/32",
-   "binding": null,
-   "binding_text": null,
-   "height_mm": 200,
-   "width_mm": 130,
-   "size_method": "format",
-   "thickness_mm": 10,
-   "thickness_method": "pages",
-   "cover": "covers/hilol/din-nasihatdir.jpg",
-   "ebook_url": null,
-   "description": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф ҳазратларининг «Дин – насиҳатдир» деб номланган китоблари савдога чиқарилди. Ушбу китобда сўнгги йилларда жамиятимизда рўй бераётган кўнгилсиз ҳолатлар, ихтилофларга сабаб бўлаётган оқим ва фирқалар хақида сўз кетади. Китобда мазкур оқимлардан бири – «Ҳизбут-таҳрир» партияси ҳақидаги мўътабар манбалардан олинган маълумотлар келтирилади."
-  },
   {
    "id": "tafsiri-hilol-6-jildlik",
    "title": "Тафсири Ҳилол 6 жилд",
@@ -1568,43 +1536,6 @@
    "cover": "covers/hilol/soglom-bola.jpg",
    "ebook_url": "https://e-hilolnashr.uz/catalog/detail/solom-bola",
    "description": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф ҳазратларининг қаламларига мансуб «Соғлом бола» деб номланган китоблари. БИСМИЛЛАҲИР РОҲМАНИР РОҲИЙМ Истаган кимсага ўғилларни берадиган, истаган кимсага қизларни берадиган ёки ўғиллар ва қизларни аралаштириб берадиган ва истаган кимсани туғмас қиладиган Аллоҳ таолога ҳамду санолар бўлсин! «Боланинг ҳиди жаннатнинг ҳидидандир», деган Пайғамбаримиз Муҳаммад Мустафога салавот ва саломлар бўлсин! Фарзанд неъмати Аллоҳ таолонинг бандаларига берадиган сон-саноқсиз неъматлари ичида энг улуғ неъматлардан биридир. Бу неъматнинг улуғлигини, уни Аллоҳ таолодан бошқа зот"
-  },
-  {
-   "id": "product-6141",
-   "title": "Тасаввуфга оид 3 та китоб – 10% чегирмада",
-   "title_latn": "Tasavvufga oid 3 ta kitob – 10% chegirmada",
-   "url": "https://hilolnashr.uz/shayx-kitoblari-uz?product_id=6141",
-   "lang": "uz-cyrl",
-   "kind": "bundle",
-   "series": null,
-   "author": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф",
-   "translator": null,
-   "publisher": "нашриёт-матбааси",
-   "years": [
-    2014,
-    2015,
-    2016,
-    2019,
-    2021,
-    2024
-   ],
-   "first_year": 2014,
-   "latest_year": 2024,
-   "year_text": "2024 йил (2014, 2015, 2016, 2019, 2021)",
-   "pages": 416,
-   "isbn": "978-9910-719-36-3",
-   "weight_kg": 3.14,
-   "format": "60×90 1/16",
-   "binding": "hard",
-   "binding_text": "қаттиқ",
-   "height_mm": 215,
-   "width_mm": 145,
-   "size_method": "format",
-   "thickness_mm": 25,
-   "thickness_method": "pages",
-   "cover": "covers/hilol/product-6141.jpg",
-   "ebook_url": null,
-   "description": "«Хислатли ҳикматлар шарҳи» , «Тасаввуф ҳақида тасаввур» , «Руҳий тарбия» 1, 2, 3-жузлар Ушбу китобда шайх Муҳаммад Содиқ Муҳаммад Юсуф хазратлари шайх Ибн Атоуллоҳ Сакандарийнинг «Ҳикамул-Атоийя» номли китобларига қилган таржималари ва шарҳлари ўрин олгандир. Орзиқиб кутилган ушбу беназир асар ўзига хос бежирим қутига жойланган бўлиб, китобсевар мухлисларимиз қалбининг тўридан ҳам, китоб жавонидан ҳам муносиб ўрин олади деган умиддамиз."
   },
   {
    "id": "xislatli-hikmatlar-sharhi",
@@ -7643,8 +7574,8 @@
   },
   {
    "id": "shayh-hazratlarining-kitoblari",
-   "title": "Шайх ҳазратларининг китоблари (104 та китоб)",
-   "title_latn": "Shayx hazratlarining kitoblari (104 ta kitob)",
+   "title": "Шайх ҳазратларининг китоблари (106 та китоб)",
+   "title_latn": "Shayx hazratlarining kitoblari (106 ta kitob)",
    "url": "https://hilolnashr.uz/shayx-kitoblari-uz/shayh-hazratlarining-kitoblari",
    "lang": "uz-cyrl",
    "kind": "set",
