@@ -13,6 +13,14 @@ Every book by Shaykh Muhammad Sodiq Muhammad Yusuf published by Hilol Nashr, on 
 - Turkumlar (Hadis va Hayot, Tafsiri Hilol, Oltin silsila…), katalog: qidiruv, saralash, filtrlar.
 - O‘zbek / ingliz interfeysi. Shrift: Apple qurilmalarida SF Pro, boshqalarida Inter.
 
+## Kitob kalendari (mobil ilova)
+`kalendar/` — o‘qilgan kitoblarni oylar bo‘yicha kalendarda ko‘rsatadigan PWA (telefonga o‘rnatiladigan veb-ilova).
+- Oy va yilni tanlash, kitob nomi, muqova rasmi (kamera yoki galereya), ixtiyoriy izoh; tahrirlash va o‘chirish.
+- Saqlangan kitob o‘sha oy javonida 3D kitob shaklida turadi; rasmsiz kitobga muqova nomdan yasaladi.
+- Ma’lumot faqat qurilmaning o‘zida (IndexedDB) saqlanadi, internetsiz ishlaydi. Zaxira: yuqoridagi ⤓ tugmasi → JSON yuklab olish / tiklash.
+- Manzil (main’ga qo‘shilgandan keyin): https://asliddinsoliddinovwork-cloud.github.io/Asliddin9903-3d-book-universe/kalendar/
+- Telefonga o‘rnatish: iPhone — Safari → Ulashish → “Bosh ekranga qo‘shish”; Android — Chrome → ⋮ → “Ilovani o‘rnatish”.
+
 ## Ma'lumot / Data
 | Qiymat | Qayerdan |
 |---|---|
