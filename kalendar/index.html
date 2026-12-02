@@ -5,235 +5,270 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kitob kalendari</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="O‘qilgan kitoblar oylar bo‘yicha kalendarda">
-<meta name="theme-color" content="#069494">
+<meta name="description" content="O‘qilgan kitoblar Apple Calendar uslubidagi kalendarda">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kitoblar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, calm and personal
-   IDEA a wall calendar where each month is a small bookshelf
-   PICTURE the 12-month grid itself, covers standing as 3D books on teal shelves
-   COLOUR white ground, teal #069494 dominant, cyan #00F0FF support, pink #FF69B4 accent
-   TYPE Plus Jakarta Sans for display and text
-   LAYOUT teal header band with year and figures, then the month grid (2 cols phone, 3 at 640, 4 at 1000) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061f1f);--ink:light-dark(#0b2b2b,#e9fbfb);--mute:light-dark(#4f6b6b,#9fc4c4);--teal:#069494;--teal-d:light-dark(#047878,#0aa9a9);--cyan:#00F0FF;--pink:#FF69B4;--pink-ink:light-dark(#c41d78,#ff8cc6);--card:light-dark(#ffffff,#0a2b2b);--line:light-dark(#d5ecec,#174242);--soft:light-dark(#ecfdfe,#0c3434);--shelf:light-dark(#069494,#0aa9a9);--field:light-dark(#ffffff,#082626)}
+/* VOICE everyday, quiet, Apple-native
+   IDEA Apple Calendar: year view of mini months, month view of day cells, books as the events
+   PICTURE the 12 mini calendars, each with its read books standing on a hairline shelf
+   COLOUR pure white / pure black, system greys, black as the accent; red only for delete
+   TYPE SF Pro (system) with Inter fallback
+   LAYOUT large title + glass controls, grid of months (2 phone, 3 at 640, 4 at 1000); floating glass dock */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--inv:light-dark(#ffffff,#000000);--g1:light-dark(rgba(60,60,67,.6),rgba(235,235,245,.6));--g2:light-dark(rgba(60,60,67,.3),rgba(235,235,245,.3));--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--fill:light-dark(#f2f2f7,#1c1c1e);--fill2:light-dark(#e5e5ea,#3a3a3c);--card:light-dark(#ffffff,#2c2c2e);--glass:light-dark(rgba(255,255,255,.62),rgba(40,40,42,.55));--glass-edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--red:light-dark(#ff3b30,#ff453a);--shadow:light-dark(rgba(0,0,0,.12),rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100svh}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--teal);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px;position:relative;overflow:hidden}
-.top::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--cyan);opacity:.22;pointer-events:none}
-.top .wrap{position:relative;z-index:1}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:clamp(28px,7vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
-.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;flex:none}
-.iconbtn:hover{background:rgba(255,255,255,.26)}
-.iconbtn svg{width:22px;height:22px}
-.yearrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
-.year{display:flex;align-items:center;gap:6px}
-.year b{font-size:clamp(40px,11vw,56px);line-height:1;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:center}
-.stats{display:flex;gap:22px}
-.stat strong{display:block;font-size:26px;line-height:1.1;font-weight:800}
-.stat span{font-size:13px;opacity:.88}
-.ribbon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:18px;height:34px;align-items:end}
-.ribbon i{display:block;background:rgba(255,255,255,.22);border-radius:3px;min-height:4px}
-.ribbon i.on{background:var(--pink)}
-.ribbon i.now{outline:2px solid #fff;outline-offset:1px}
-main{padding-block:20px 120px}
-.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:640px){.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(min-width:1000px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.month{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 0;display:flex;flex-direction:column;text-align:left;min-height:178px;transition:transform .15s,border-color .15s;position:relative}
-.month:hover{border-color:var(--teal)}
-.month:active{transform:scale(.985)}
-.month.has{background:var(--soft)}
-.month.now{border:2px solid var(--pink);padding:11px 11px 0}
-.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.mname{font-weight:700;font-size:17px;letter-spacing:-.01em}
-.mnum{font-size:13px;color:var(--mute);white-space:nowrap}
-.now .mnum{color:var(--pink-ink);font-weight:600}
-.shelf{flex:1;display:flex;flex-wrap:wrap;align-content:flex-end;gap:10px 8px;padding:14px 4px 0;position:relative}
-.shelf::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:7px;background:var(--shelf);border-radius:0 0 15px 15px}
-.month.now .shelf::after{left:-11px;right:-11px;border-radius:0 0 13px 13px}
-.shelf .book{width:calc((100% - 16px)/3);max-width:58px;margin-bottom:7px}
-.more{align-self:flex-end;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--teal-d)}
-.slot{width:calc((100% - 16px)/3);max-width:58px;aspect-ratio:2/3;border:1.5px dashed var(--line);border-radius:3px 6px 6px 3px;margin-bottom:7px;display:grid;place-items:center;color:var(--mute);font-size:20px}
-.now .slot{border-color:var(--pink);color:var(--pink-ink)}
-/* the book */
-.book{position:relative;aspect-ratio:2/3;container-type:inline-size;transform:perspective(500px) rotateY(-16deg);transform-origin:left center;border-radius:2px 5px 5px 2px;box-shadow:5px 5px 10px rgba(6,50,50,.22),1px 1px 0 rgba(0,0,0,.08);transition:transform .25s}
-.book .cv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--teal)}
-.book img{width:100%;height:100%;object-fit:cover;display:block}
-.book .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.28) 45%,rgba(0,0,0,.18));z-index:1}
-.book .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.22),transparent 38%,transparent 70%,rgba(0,0,0,.12));z-index:1}
-.book::after{content:"";position:absolute;top:2%;bottom:2%;right:-4px;width:4px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(#fff 0 1px,#dcdcdc 1px 2px)}
-button.book-btn{border:0;background:none;padding:0}
-button.book-btn:hover .book{transform:perspective(500px) rotateY(-4deg) translateY(-3px)}
-.gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12% 8% 12% 16%;color:#fff;font-weight:700;font-size:clamp(7px,14cqw,22px);line-height:1.12;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
-.gen small{display:block;width:40%;height:3px;background:currentColor;opacity:.7;border-radius:2px}
-/* fab */
-.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));height:58px;padding:0 22px 0 18px;border-radius:29px;border:0;background:var(--pink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(255,105,180,.4);z-index:20}
-.fab:active{transform:scale(.97)}
-.fab svg{width:24px;height:24px}
-/* sheets */
-.veil{position:fixed;inset:0;background:rgba(4,30,30,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:22px 22px 0 0;padding:10px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s cubic-bezier(.2,.8,.2,1)}
-@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:22px;padding-bottom:24px}}
-.grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
-.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.shead h2{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
-.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
-.x svg{width:20px;height:20px}
-label.l{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.chip{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:14px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-.ysel{display:flex;align-items:center;gap:8px}
-.ysel b{font-size:18px;min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
-.ysel button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--field)}
-input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);outline:none}
-input[type=text]:focus,textarea:focus{border-color:var(--teal)}
-textarea{min-height:88px;resize:vertical}
-.pick{display:flex;gap:16px;align-items:center}
-.pick .book{width:84px;flex:none}
-.pickbtns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.btn{height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{border-color:var(--teal)}
-.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn.danger{color:var(--pink-ink);border-color:color-mix(in srgb,var(--pink) 55%,transparent)}
-.btn.danger.sure{background:var(--pink);color:#fff}
-.btn.link{border:0;background:none;padding:0 4px;height:auto;color:var(--mute);font-weight:500}
-.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.actions .btn.main,.actions .btn.pink{flex:1;justify-content:center;min-width:140px}
-.err{color:var(--pink-ink);font-size:14px;margin-top:6px}
-.hint{color:var(--mute);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding:6px 4px 0}
-@media(min-width:480px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.gitem{text-align:left}
-.gitem .book{width:100%}
-.gitem p{margin:10px 0 0;font-size:14px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.detail{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
-.detail .book{width:120px}
-.detail h3{margin:0 0 4px;font-size:22px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
-.tag{display:inline-block;background:var(--soft);color:var(--teal-d);font-weight:600;font-size:13px;padding:4px 10px;border-radius:20px}
-.note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--pink);background:var(--soft);border-radius:0 12px 12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.empty{text-align:center;padding:18px 8px 6px;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:24px;font-size:14px;font-weight:600;z-index:40;animation:fade .2s;white-space:nowrap}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
+body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100svh}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:25}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.pad{padding-left:max(4.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+/* liquid glass */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 6px 20px var(--shadow),inset 0 0 0 .5px var(--glass-edge),inset 0 1px 0 var(--glass-edge)}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill{height:44px;border-radius:22px;padding:0 16px;display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:17px}
+.round svg,.pill svg{width:22px;height:22px}
+.glass:active{transform:scale(.94)}
+.seg{display:inline-flex;height:44px;border-radius:22px;overflow:hidden}
+.seg button{width:48px;display:grid;place-items:center}
+.seg button+button{border-left:.5px solid var(--sep)}
+.seg svg{width:20px;height:20px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.lt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 2px}
+h1{font-size:clamp(34px,9vw,44px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0}
+.sub{color:var(--g1);font-size:15px;margin:4px 0 0}
+/* views */
+.view{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.view.in{animation:push .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes push{from{transform:translateX(24%);opacity:0}}
+@keyframes rise{from{transform:translateY(16px) scale(.98);opacity:0}}
 @keyframes fade{from{opacity:0}}
-@keyframes pop{0%{transform:perspective(500px) rotateY(-16deg) scale(.6);opacity:0}70%{transform:perspective(500px) rotateY(-16deg) scale(1.08)}}
+/* year view */
+.years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:22px}
+@media(min-width:640px){.years{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}}
+@media(min-width:1000px){.years{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini{text-align:left;display:block;width:100%;border-radius:14px;padding:6px;margin:-6px;transition:background .15s}
+.mini:hover{background:var(--fill)}
+.mini h3{margin:0 0 6px 2px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.mini.cur h3::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-left:6px;vertical-align:middle}
+.dg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:1px}
+.dg span{height:22px;display:grid;place-items:center}
+.dg i{font-style:normal;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.dg .we i{color:var(--g1)}
+.dg .b i{background:var(--fill2);color:var(--ink);font-weight:700}
+.dg .t i{background:var(--ink);color:var(--inv);font-weight:700}
+.mshelf{display:flex;align-items:flex-end;gap:6px;min-height:64px;margin-top:10px;padding:0 2px;border-bottom:1px solid var(--sep)}
+.mshelf .book{width:calc((100% - 18px)/4);max-width:40px}
+.mshelf .more{font-size:13px;color:var(--g1);font-weight:600;margin:0 0 6px 2px}
+.mshelf .none{font-size:13px;color:var(--g2);margin-bottom:6px}
+/* the book */
+.book{position:relative;aspect-ratio:2/3;container-type:inline-size;transform:perspective(500px) rotateY(-14deg);transform-origin:left bottom;border-radius:2px 5px 5px 2px;box-shadow:4px 4px 10px var(--shadow),0 0 0 .5px rgba(0,0,0,.12);transition:transform .25s}
+.book .cv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#1c1c1e}
+.book img{width:100%;height:100%;object-fit:cover;display:block}
+.book .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.3) 45%,rgba(0,0,0,.2));z-index:1}
+.book .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.25),transparent 35%,transparent 72%,rgba(0,0,0,.14));z-index:1}
+.book::after{content:"";position:absolute;top:2%;bottom:2%;right:-3px;width:3px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(#fafafa 0 1px,#d1d1d6 1px 2px)}
+.gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:13% 9% 13% 17%;font-weight:700;font-size:clamp(6px,13cqw,22px);line-height:1.12;letter-spacing:-.01em;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.gen small{display:block;width:34%;height:2px;background:currentColor;opacity:.6}
+.tap:hover .book{transform:perspective(500px) rotateY(-4deg) translateY(-3px)}
 .book.new{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:perspective(500px) rotateY(-14deg) translateY(-24px);opacity:0}}
+/* month view */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:18px;font-size:13px;color:var(--g1);text-align:center;font-weight:500}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:6px}
+.day{border-top:.5px solid var(--sep);min-height:72px;display:flex;flex-direction:column;align-items:center;padding:6px 2px 8px;gap:5px;text-align:center}
+.day .n{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:17px;font-variant-numeric:tabular-nums}
+.day.we .n{color:var(--g1)}
+.day.t .n{background:var(--ink);color:var(--inv);font-weight:700}
+.day .book{width:min(26px,70%)}
+.day .plus{font-size:11px;color:var(--g1);font-weight:600;line-height:1}
+.day.blank{pointer-events:none}
+@media(min-width:640px){.day{min-height:104px}.day .book{width:min(38px,60%)}}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 14px;gap:12px}
+.sec h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
+.sec span{color:var(--g1);font-size:15px}
+.shelfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+@media(min-width:600px){.shelfgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bi{text-align:left}
+.bi .book{width:100%}
+.bi b{display:block;margin-top:12px;font-size:15px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bi small{display:block;color:var(--g1);font-size:13px;margin-top:2px}
+.empty{background:var(--fill);border-radius:22px;padding:26px 20px;text-align:center;color:var(--g1)}
+.empty button{margin-top:14px}
+.btn-dark{height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--inv);font-weight:600;font-size:16px}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.dock>*{pointer-events:auto}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--inv);display:grid;place-items:center;box-shadow:0 8px 24px var(--shadow)}
+.fab svg{width:26px;height:26px}
+.fab:active{transform:scale(.94)}
+/* sheets */
+.veil{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.28);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{width:calc(100% - 16px);max-width:540px;max-height:calc(100svh - env(safe-area-inset-top,0px) - 24px);overflow:auto;margin-bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:34px;background:var(--fill);box-shadow:0 20px 60px rgba(0,0,0,.25);animation:rise .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+@media(min-width:700px){.veil{align-items:center}}
+.sh{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:14px 14px 10px;background:linear-gradient(var(--fill) 70%,transparent)}
+.sh h2{margin:0;text-align:center;font-size:17px;font-weight:600}
+.sh .ok{background:var(--ink);color:var(--inv)}
+.sh .ok:disabled{background:var(--fill2);color:var(--g2);box-shadow:none}
+.sb{padding:4px 16px 22px}
+.grp{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.cap{font-size:13px;color:var(--g1);margin:0 16px 7px;font-weight:500}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.row label{flex:none}
+.row input[type=text]{flex:1;border:0;outline:0;background:none;font-size:17px;padding:14px 0}
+.sel{position:relative;display:flex;align-items:center;gap:4px;color:var(--g1)}
+.sel select{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--g1);font-size:17px;text-align:right;text-align-last:right;padding:12px 18px 12px 0;outline:0;cursor:pointer}
+.sel svg{position:absolute;right:0;width:13px;height:13px;pointer-events:none}
+textarea{width:100%;border:0;outline:0;background:none;font-size:17px;padding:14px 16px;min-height:110px;resize:vertical;display:block}
+::placeholder{color:var(--g2)}
+.cover{display:flex;gap:18px;align-items:center;padding:16px}
+.cover .book{width:78px;flex:none}
+.cover .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.link{color:var(--ink);font-weight:600;font-size:17px;padding:6px 0;cursor:pointer}
+.link.red{color:var(--red);font-weight:500}
+.hint{color:var(--g1);font-size:13px}
+.lrow{width:100%;text-align:left;min-height:50px;padding:0 16px;font-size:17px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.lrow+.lrow::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.lrow.red{color:var(--red)}
+.lrow svg{width:14px;height:14px;color:var(--g2)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 24px}
+.hero .book{width:150px;transform:perspective(600px) rotateY(-18deg)}
+.hero h3{margin:26px 0 4px;font-size:24px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hero p{margin:0;color:var(--g1);font-size:15px}
+.note{padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;padding:12px 20px;border-radius:24px;font-size:15px;font-weight:600;white-space:nowrap;animation:rise .25s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
-<header class="top pad">
-  <div class="wrap">
-    <div class="bar">
-      <h1>Kitob kalendari</h1>
-      <button class="iconbtn" id="menuBtn" aria-label="Zaxira nusxa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+<section id="yearView" class="view">
+  <div class="pad" style="padding-top:calc(14px + env(safe-area-inset-top,0px))"><div class="wrap">
+    <div class="lt"><h1 id="yTitle">2026</h1>
+      <div style="display:flex;gap:10px"><div class="seg glass"><button id="prevY" aria-label="Oldingi yil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button id="nextY" aria-label="Keyingi yil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      <button class="glass round" id="menuBtn" aria-label="Zaxira nusxa"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
     </div>
-    <div class="yearrow">
-      <div class="year">
-        <button class="iconbtn" id="prevY" aria-label="Oldingi yil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
-        <b id="yearLbl">2026</b>
-        <button class="iconbtn" id="nextY" aria-label="Keyingi yil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="sTotal">0</strong><span>kitob o‘qildi</span></div>
-        <div class="stat"><strong id="sBest">—</strong><span>eng faol oy</span></div>
-      </div>
-    </div>
-    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
-  </div>
-</header>
-<main class="pad"><div class="wrap"><div class="months" id="months"></div></div></main>
-<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kitob qo‘shish</button>
+    <p class="sub" id="ySub"></p>
+    <div class="years" id="years"></div>
+  </div></div>
+</section>
+<section id="monthView" class="view" hidden>
+  <nav class="nav pad"><button class="glass pill" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg><span id="backLbl">2026</span></button></nav>
+  <div class="pad"><div class="wrap">
+    <div class="lt"><h1 id="mTitle">Mart</h1></div>
+    <p class="sub" id="mSub"></p>
+    <div class="wk"><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span></div>
+    <div class="mgrid" id="mGrid"></div>
+    <div class="sec"><h2>Kitoblar</h2><span id="mCount"></span></div>
+    <div id="mBooks"></div>
+  </div></div>
+</section>
+<div class="dock pad"><button class="glass pill" id="todayBtn">Bugun</button><button class="fab" id="fab" aria-label="Kitob qo‘shish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <input type="file" id="importFile" accept="application/json,.json" class="sr">
 <div id="layer"></div>
 <script>
 {
 const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
-const SHORT=['Yan','Fev','Mar','Apr','May','Iyun','Iyul','Avg','Sen','Okt','Noy','Dek'];
-const PAL=[['#069494','#00F0FF'],['#FF69B4','#ffc1df'],['#0b4f4f','#069494'],['#00b3bf','#FF69B4'],['#c43d86','#FF69B4']];
+const COVERS=[['#000000','#ffffff'],['#1c1c1e','#ffffff'],['#f2f2f7','#000000'],['#3a3a3c','#ffffff'],['#ffffff','#000000']];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICON={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
-const today=new Date();
-let year=today.getFullYear(), books=[], lastNew=null;
+const I={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',ud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>',ch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'};
+const today=new Date(), TY=today.getFullYear(), TM=today.getMonth(), TD=today.getDate();
+let year=TY, books=[], lastNew=null, cameFromYear=false;
 
-/* storage: IndexedDB, falls back to memory */
 const DB={db:null,mem:new Map(),
-  async open(){try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('kitob-kalendari',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});}catch(e){this.db=null}
+  async open(){try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('kitob-kalendari',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){this.db=null}
     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},
-  tx(mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction('books',mode);const s=t.objectStore('books');const r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
+  tx(mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction('books',mode);const r=fn(t.objectStore('books'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
   async all(){if(!this.db)return[...this.mem.values()];return await this.tx('readonly',s=>s.getAll())||[]},
   async put(b){if(!this.db){this.mem.set(b.id,b);return}await this.tx('readwrite',s=>s.put(b))},
   async del(id){if(!this.db){this.mem.delete(id);return}await this.tx('readwrite',s=>s.delete(id))}
 };
 
-function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const off=(y,m)=>(new Date(y,m,1).getDay()+6)%7;
+const dateLbl=b=>b.day?`${b.day}-${MONTHS[b.month].toLowerCase()}, ${b.year}`:`${MONTHS[b.month]}, ${b.year}`;
 function bookHTML(b,extra=''){
   let inner;
   if(b.cover) inner=`<img src="${esc(b.cover)}" alt="" loading="lazy" decoding="async">`;
-  else{const p=PAL[hash(b.title)%PAL.length];inner=`<div class="gen" style="background:linear-gradient(160deg,${p[0]},${p[1]})"><span>${esc(b.title)}</span><small></small></div>`}
+  else{const c=COVERS[hash(b.title)%COVERS.length];inner=`<div class="gen" style="background:${c[0]};color:${c[1]}"><span>${esc(b.title)}</span><small></small></div>`}
   return `<div class="book ${extra}" role="img" aria-label="${esc(b.title)}"><div class="cv">${inner}</div></div>`;
 }
-const ofYear=y=>books.filter(b=>b.year===y);
-const ofMonth=(y,m)=>books.filter(b=>b.year===y&&b.month===m).sort((a,b)=>a.createdAt-b.createdAt);
+const ofMonth=(y,m)=>books.filter(b=>b.year===y&&b.month===m).sort((a,b)=>(a.day||99)-(b.day||99)||a.createdAt-b.createdAt);
 
-function render(){
-  $('#yearLbl').textContent=year;
-  const yb=ofYear(year), counts=MONTHS.map((_,m)=>yb.filter(b=>b.month===m).length), max=Math.max(1,...counts);
-  $('#sTotal').textContent=yb.length;
-  const best=counts.indexOf(Math.max(...counts));
-  $('#sBest').textContent=yb.length?MONTHS[best]:'—';
-  const isNowYear=year===today.getFullYear();
-  $('#ribbon').innerHTML=counts.map((c,m)=>`<i class="${c?'on':''} ${isNowYear&&m===today.getMonth()?'now':''}" style="height:${c?Math.max(18,c/max*100):12}%" title="${MONTHS[m]}: ${c}"></i>`).join('');
-  $('#months').innerHTML=MONTHS.map((name,m)=>{
-    const list=ofMonth(year,m), now=isNowYear&&m===today.getMonth(), show=list.slice(0,list.length>6?5:6);
-    const shelf=list.length?show.map(b=>bookHTML(b,b.id===lastNew?'new':'')).join('')+(list.length>show.length?`<span class="more">+${list.length-show.length}</span>`:''):`<span class="slot">+</span>`;
-    return `<button class="month ${list.length?'has':''} ${now?'now':''}" data-m="${m}" aria-label="${name} ${year}, ${list.length} ta kitob"><div class="mhead"><span class="mname">${name}</span><span class="mnum">${now?'shu oy · ':''}${list.length?list.length+' ta':''}</span></div><div class="shelf">${shelf}</div></button>`;
+function renderYear(){
+  $('#yTitle').textContent=year;
+  const yb=books.filter(b=>b.year===year);
+  const counts=MONTHS.map((_,m)=>yb.filter(b=>b.month===m).length);
+  $('#ySub').textContent=yb.length?`${yb.length} ta kitob o‘qildi · eng faol oy: ${MONTHS[counts.indexOf(Math.max(...counts))]}`:'Hali kitob qo‘shilmagan';
+  $('#years').innerHTML=MONTHS.map((name,m)=>{
+    const list=ofMonth(year,m), days=new Set(list.map(b=>b.day).filter(Boolean)), o=off(year,m);
+    let cells='<span></span>'.repeat(o);
+    for(let d=1;d<=dim(year,m);d++){const wd=(o+d-1)%7;cells+=`<span class="${wd>4?'we':''} ${days.has(d)?'b':''} ${year===TY&&m===TM&&d===TD?'t':''}"><i>${d}</i></span>`}
+    cells+='<span></span>'.repeat(42-o-dim(year,m));
+    const show=list.slice(0,list.length>4?3:4);
+    const shelf=list.length?show.map(b=>bookHTML(b,b.id===lastNew?'new':'')).join('')+(list.length>show.length?`<span class="more">+${list.length-show.length}</span>`:''):'<span class="none">Kitob yo‘q</span>';
+    return `<button class="mini ${year===TY&&m===TM?'cur':''}" data-m="${m}" aria-label="${name} ${year}, ${list.length} ta kitob"><h3>${name}</h3><div class="dg" aria-hidden="true">${cells}</div><div class="mshelf">${shelf}</div></button>`;
   }).join('');
+}
+
+let cur={y:TY,m:TM};
+function renderMonth(){
+  const {y,m}=cur, list=ofMonth(y,m), o=off(y,m);
+  $('#mTitle').textContent=MONTHS[m];$('#mSub').textContent=y;$('#backLbl').textContent=y;
+  $('#mCount').textContent=list.length?`${list.length} ta`:'';
+  let cells='';for(let i=0;i<o;i++)cells+='<div class="day blank"></div>';
+  for(let d=1;d<=dim(y,m);d++){const db=list.filter(b=>b.day===d),wd=(o+d-1)%7;
+    cells+=`<button class="day tap ${wd>4?'we':''} ${y===TY&&m===TM&&d===TD?'t':''}" data-d="${d}" aria-label="${d}-${MONTHS[m].toLowerCase()}${db.length?', '+db.length+' ta kitob':''}"><span class="n">${d}</span>${db.length?bookHTML(db[0],db[0].id===lastNew?'new':''):''}${db.length>1?`<span class="plus">+${db.length-1}</span>`:''}</button>`}
+  $('#mGrid').innerHTML=cells;
+  $('#mBooks').innerHTML=list.length?`<div class="shelfgrid">${list.map(b=>`<button class="bi tap" data-id="${esc(b.id)}">${bookHTML(b,b.id===lastNew?'new':'')}<b>${esc(b.title)}</b><small>${esc(b.day?b.day+'-'+MONTHS[b.month].toLowerCase():'Kun belgilanmagan')}</small></button>`).join('')}</div>`
+    :`<div class="empty">Bu oyda hali kitob yo‘q.<br><button class="btn-dark" id="emptyAdd">Kitob qo‘shish</button></div>`;
+  const ea=$('#emptyAdd');if(ea)ea.onclick=()=>openForm({year:y,month:m});
+}
+
+function route(anim=true){
+  const r=/^#oy-(\d{4})-(\d{1,2})$/.exec(location.hash);
+  const yv=$('#yearView'),mv=$('#monthView');
+  if(r&&+r[2]>=1&&+r[2]<=12){cur={y:+r[1],m:+r[2]-1};year=cur.y;renderMonth();
+    if(mv.hidden){yv.hidden=true;mv.hidden=false;window.scrollTo(0,0);if(anim){mv.classList.remove('in');void mv.offsetWidth;mv.classList.add('in')}}}
+  else{renderYear();if(yv.hidden){mv.hidden=true;yv.hidden=false;window.scrollTo(0,0)}}
   lastNew=null;
 }
+const goMonth=(y,m)=>{cameFromYear=!$('#yearView').hidden;location.hash=`oy-${y}-${m+1}`};
+const render=()=>route(false);
+window.addEventListener('hashchange',()=>route());
 
-/* sheets */
-function open(html,onMount){const L=$('#layer');L.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true"><div class="grip"></div>${html}</div></div>`;const v=L.firstChild;v.addEventListener('click',e=>{if(e.target===v)close()});v.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);document.body.style.overflow='hidden';onMount&&onMount(v)}
+function open(html,onMount){const L=$('#layer');L.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;const v=L.firstChild;v.addEventListener('click',e=>{if(e.target===v)close()});v.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);document.body.style.overflow='hidden';onMount&&onMount(v)}
 function close(){$('#layer').innerHTML='';document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-const head=t=>`<div class="shead"><h2>${esc(t)}</h2><button class="x" data-close aria-label="Yopish">${ICON.x}</button></div>`;
-
-function openMonth(m){
-  const list=ofMonth(year,m);
-  open(`${head(MONTHS[m]+' '+year)}${list.length?`<div class="grid">${list.map(b=>`<button class="gitem book-btn" data-id="${esc(b.id)}">${bookHTML(b)}<p>${esc(b.title)}</p></button>`).join('')}</div>`:`<div class="empty">Bu oyda hali kitob yo‘q.</div>`}<div class="actions"><button class="btn pink" id="addHere">+ ${esc(MONTHS[m])} oyiga kitob qo‘shish</button></div>`,v=>{
-    v.querySelectorAll('.gitem').forEach(b=>b.onclick=()=>openBook(b.dataset.id));
-    v.querySelector('#addHere').onclick=()=>openForm({year,month:m});
-  });
-}
+function toast(t){const d=document.createElement('div');d.className='toast glass';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const head=(t,ok='')=>`<div class="sh"><button class="glass round" data-close aria-label="Yopish">${I.x}</button><h2>${esc(t)}</h2>${ok||'<span></span>'}</div>`;
 
 function openBook(id){
   const b=books.find(x=>x.id===id);if(!b)return;
-  open(`${head('Kitob')}<div class="detail">${bookHTML(b)}<div><h3>${esc(b.title)}</h3><span class="tag">${MONTHS[b.month]} ${b.year}</span></div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:'<p class="hint" style="margin-top:18px">Izoh yozilmagan.</p>'}<div class="actions"><button class="btn main" id="edit">Tahrirlash</button><button class="btn danger" id="del">O‘chirish</button></div>`,v=>{
+  open(`${head('Kitob')}<div class="sb"><div class="hero">${bookHTML(b)}<h3>${esc(b.title)}</h3><p>${esc(dateLbl(b))}</p></div>
+    ${b.note?`<p class="cap">Izoh</p><div class="grp"><div class="note">${esc(b.note)}</div></div>`:''}
+    <div class="grp"><button class="lrow" id="edit">Tahrirlash${I.ch}</button><button class="lrow red" id="del">Kitobni o‘chirish</button></div></div>`,v=>{
     v.querySelector('#edit').onclick=()=>openForm(b);
     const d=v.querySelector('#del');
-    d.onclick=async()=>{if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='Ha, o‘chirilsin';return}
+    d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Rostdan o‘chirilsinmi? Yana bosing';return}
       await DB.del(b.id);books=books.filter(x=>x.id!==b.id);close();render();toast('Kitob o‘chirildi')};
   });
 }
@@ -241,74 +276,83 @@ function openBook(id){
 async function compress(file){
   const url=URL.createObjectURL(file);
   try{const img=new Image();img.src=url;await img.decode();
-    const max=720,s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const s=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));
     const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85);
   }finally{URL.revokeObjectURL(url)}
 }
 
 function openForm(init={}){
-  const edit=!!init.id;
-  const st={year:init.year??year,month:init.month??(year===today.getFullYear()?today.getMonth():0),cover:init.cover||null};
-  open(`${head(edit?'Kitobni tahrirlash':'Yangi kitob')}<form id="f" novalidate>
-    <label class="l">Oy</label>
-    <div class="bar" style="margin-bottom:8px"><div class="ysel"><button type="button" id="fyPrev" aria-label="Oldingi yil">‹</button><b id="fy"></b><button type="button" id="fyNext" aria-label="Keyingi yil">›</button></div></div>
-    <div class="chips" id="chips">${MONTHS.map((n,m)=>`<button type="button" class="chip" data-m="${m}">${SHORT[m]}</button>`).join('')}</div>
-    <label class="l" for="title">Kitob nomi</label>
-    <input type="text" id="title" maxlength="140" placeholder="Masalan: O‘tkan kunlar" value="${esc(init.title||'')}" autocomplete="off">
-    <div class="err" id="terr" hidden>Kitob nomini kiriting.</div>
-    <label class="l">Muqova rasmi</label>
-    <div class="pick"><div id="prev"></div><div class="pickbtns">
-      <label class="btn" for="cover">${'Rasm tanlash'}</label>
-      <input type="file" id="cover" accept="image/*" class="sr">
-      <button type="button" class="btn link" id="rmCover" ${st.cover?'':'hidden'}>Rasmni olib tashlash</button>
-      <span class="hint" id="chint">${st.cover?'':'Rasmsiz bo‘lsa, muqova nomdan yasaladi.'}</span>
-    </div></div>
-    <label class="l" for="note">Izoh <span class="hint">(ixtiyoriy)</span></label>
-    <textarea id="note" maxlength="2000" placeholder="Taassurot, iqtibos yoki fikr…">${esc(init.note||'')}</textarea>
-    <div class="actions"><button type="submit" class="btn pink" id="save">Saqlash</button><button type="button" class="btn" data-close>Bekor qilish</button></div>
+  const edit=!!init.id, monthOpen=!$('#monthView').hidden;
+  const st={year:init.year??(monthOpen?cur.y:year),month:init.month??(monthOpen?cur.m:(year===TY?TM:0)),day:init.day??null,cover:init.cover||null};
+  const years=[];for(let y=Math.max(TY+1,st.year);y>=Math.min(TY-40,st.year);y--)years.push(y);
+  const sel=(id,opts)=>`<span class="sel"><select id="${id}">${opts}</select>${I.ud}</span>`;
+  open(`${head(edit?'Tahrirlash':'Yangi kitob',`<button class="glass round ok" id="save" aria-label="Saqlash" form="f" type="submit">${I.ok}</button>`)}
+  <form class="sb" id="f" novalidate>
+    <div class="grp"><div class="row"><input type="text" id="title" maxlength="140" placeholder="Kitob nomi" value="${esc(init.title||'')}" autocomplete="off" aria-label="Kitob nomi"></div></div>
+    <p class="cap">Muqova</p>
+    <div class="grp"><div class="cover"><div id="prev"></div><div class="acts">
+      <label class="link" for="cover">Rasm tanlash</label><input type="file" id="cover" accept="image/*" class="sr">
+      <button type="button" class="link red" id="rmCover">Rasmni olib tashlash</button>
+      <span class="hint" id="chint"></span></div></div></div>
+    <p class="cap">Qachon o‘qildi</p>
+    <div class="grp">
+      <div class="row"><label for="fMonth">Oy</label>${sel('fMonth',MONTHS.map((n,m)=>`<option value="${m}">${n}</option>`).join(''))}</div>
+      <div class="row"><label for="fYear">Yil</label>${sel('fYear',years.map(y=>`<option value="${y}">${y}</option>`).join(''))}</div>
+      <div class="row"><label for="fDay">Kun <span class="hint">(ixtiyoriy)</span></label>${sel('fDay','')}</div>
+    </div>
+    <p class="cap">Izoh</p>
+    <div class="grp"><textarea id="note" maxlength="2000" placeholder="Taassurot, iqtibos yoki fikr (ixtiyoriy)">${esc(init.note||'')}</textarea></div>
   </form>`,v=>{
-    const t=v.querySelector('#title');
-    const paint=()=>{v.querySelector('#fy').textContent=st.year;v.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.m===st.month));
-      v.querySelector('#prev').innerHTML=bookHTML({title:t.value.trim()||'Kitob nomi',cover:st.cover});
-      v.querySelector('#rmCover').hidden=!st.cover;v.querySelector('#chint').textContent=st.cover?'':'Rasmsiz bo‘lsa, muqova nomdan yasaladi.'};
-    paint();
-    v.querySelector('#fyPrev').onclick=()=>{st.year--;paint()};
-    v.querySelector('#fyNext').onclick=()=>{st.year++;paint()};
-    v.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{st.month=+c.dataset.m;paint()});
-    t.oninput=()=>{v.querySelector('#terr').hidden=true;if(!st.cover)paint()};
+    const t=v.querySelector('#title'),fm=v.querySelector('#fMonth'),fy=v.querySelector('#fYear'),fd=v.querySelector('#fDay'),save=v.querySelector('#save');
+    fm.value=st.month;fy.value=st.year;
+    const fillDays=()=>{const n=dim(st.year,st.month);if(st.day>n)st.day=n;fd.innerHTML='<option value="">—</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');fd.value=st.day||''};
+    const paint=()=>{v.querySelector('#prev').innerHTML=bookHTML({title:t.value.trim()||'Kitob nomi',cover:st.cover});
+      v.querySelector('#rmCover').hidden=!st.cover;v.querySelector('#chint').textContent=st.cover?'':'Rasmsiz bo‘lsa, muqova nomdan yasaladi';save.disabled=!t.value.trim()};
+    fillDays();paint();if(!edit)setTimeout(()=>t.focus(),50);
+    fm.onchange=()=>{st.month=+fm.value;fillDays()};
+    fy.onchange=()=>{st.year=+fy.value;fillDays()};
+    fd.onchange=()=>{st.day=fd.value?+fd.value:null};
+    t.oninput=paint;
     v.querySelector('#rmCover').onclick=()=>{st.cover=null;paint()};
     v.querySelector('#cover').onchange=async e=>{const f=e.target.files[0];if(!f)return;v.querySelector('#chint').textContent='Rasm tayyorlanmoqda…';
-      try{st.cover=await compress(f);paint()}catch(err){v.querySelector('#chint').textContent='Bu rasmni o‘qib bo‘lmadi. Boshqasini tanlang.'}};
-    v.querySelector('#f').onsubmit=async e=>{e.preventDefault();const title=t.value.trim();if(!title){v.querySelector('#terr').hidden=false;t.focus();return}
-      const b={id:init.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),title,year:st.year,month:st.month,cover:st.cover,note:v.querySelector('#note').value.trim(),createdAt:init.createdAt||Date.now()};
+      try{st.cover=await compress(f);paint()}catch(err){v.querySelector('#chint').textContent='Bu rasmni o‘qib bo‘lmadi'}};
+    v.querySelector('#f').onsubmit=async e=>{e.preventDefault();const title=t.value.trim();if(!title){t.focus();return}
+      const b={id:init.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),title,year:st.year,month:st.month,day:st.day,cover:st.cover,note:v.querySelector('#note').value.trim(),createdAt:init.createdAt||Date.now()};
       try{await DB.put(b)}catch(err){toast('Saqlab bo‘lmadi: xotira to‘lgan bo‘lishi mumkin');return}
-      books=books.filter(x=>x.id!==b.id).concat(b);year=b.year;lastNew=b.id;close();render();toast(edit?'O‘zgarishlar saqlandi':`${MONTHS[b.month]} oyiga qo‘shildi`);
-      const card=document.querySelector(`.month[data-m="${b.month}"]`);card&&card.scrollIntoView({behavior:'smooth',block:'center'});
+      books=books.filter(x=>x.id!==b.id).concat(b);lastNew=b.id;close();
+      if(monthOpen&&(b.year!==cur.y||b.month!==cur.m)){goMonth(b.year,b.month)}else if(monthOpen){render()}else{year=b.year;render();const c=document.querySelector(`.mini[data-m="${b.month}"]`);c&&c.scrollIntoView({behavior:'smooth',block:'center'})}
+      toast(edit?'O‘zgarishlar saqlandi':`${MONTHS[b.month]} oyiga qo‘shildi`);
     };
   });
 }
 
 function openMenu(){
-  open(`${head('Zaxira nusxa')}<p class="hint" style="margin-top:0">Kitoblar faqat shu qurilmada saqlanadi. Telefon almashtirishdan oldin nusxani yuklab oling.</p><div class="actions"><button class="btn main" id="exp">Nusxani yuklab olish</button><button class="btn" id="imp">Nusxadan tiklash</button></div><p class="hint" style="margin-top:18px">Jami: ${books.length} ta kitob.</p>`,v=>{
-    v.querySelector('#exp').onclick=()=>{const blob=new Blob([JSON.stringify({app:'kitob-kalendari',version:1,books},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kitob-kalendari-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+  open(`${head('Zaxira nusxa')}<div class="sb"><div class="grp"><button class="lrow" id="exp">Nusxani yuklab olish${I.ch}</button><button class="lrow" id="imp">Nusxadan tiklash${I.ch}</button></div><p class="cap">Kitoblar faqat shu qurilmada saqlanadi (jami ${books.length} ta). Telefon almashtirishdan oldin nusxani yuklab oling.</p></div>`,v=>{
+    v.querySelector('#exp').onclick=()=>{const blob=new Blob([JSON.stringify({app:'kitob-kalendari',version:2,books})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kitob-kalendari-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
     v.querySelector('#imp').onclick=()=>$('#importFile').click();
   });
 }
 $('#importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:data.books;if(!Array.isArray(list))throw 0;
     let n=0;for(const b of list){if(!b||typeof b.title!=='string'||!Number.isInteger(b.year)||!(b.month>=0&&b.month<12))continue;
-      const rec={id:String(b.id||Date.now().toString(36)+n),title:b.title.slice(0,140),year:b.year,month:b.month,cover:typeof b.cover==='string'&&b.cover.startsWith('data:image/')?b.cover:null,note:String(b.note||'').slice(0,2000),createdAt:+b.createdAt||Date.now()};
+      const day=Number.isInteger(b.day)&&b.day>=1&&b.day<=dim(b.year,b.month)?b.day:null;
+      const rec={id:String(b.id||Date.now().toString(36)+n),title:b.title.slice(0,140),year:b.year,month:b.month,day,cover:typeof b.cover==='string'&&b.cover.startsWith('data:image/')?b.cover:null,note:String(b.note||'').slice(0,2000),createdAt:+b.createdAt||Date.now()};
       await DB.put(rec);books=books.filter(x=>x.id!==rec.id).concat(rec);n++}
     close();render();toast(`${n} ta kitob tiklandi`)}catch(err){toast('Fayl mos emas')}};
 
-$('#months').onclick=e=>{const c=e.target.closest('.month');if(c)openMonth(+c.dataset.m)};
-$('#prevY').onclick=()=>{year--;render()};
-$('#nextY').onclick=()=>{year++;render()};
+$('#years').onclick=e=>{const c=e.target.closest('.mini');if(c)goMonth(year,+c.dataset.m)};
+$('#mGrid').onclick=e=>{const c=e.target.closest('.day');if(!c||c.classList.contains('blank'))return;const d=+c.dataset.d,db=ofMonth(cur.y,cur.m).filter(b=>b.day===d);
+  if(db.length===1)openBook(db[0].id);else if(db.length>1){const el=document.querySelector(`.bi[data-id="${CSS.escape(db[0].id)}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})}else openForm({year:cur.y,month:cur.m,day:d})};
+$('#mBooks').onclick=e=>{const c=e.target.closest('.bi');if(c)openBook(c.dataset.id)};
+$('#back').onclick=()=>{if(cameFromYear){cameFromYear=false;history.back()}else{location.hash=''}};
+$('#prevY').onclick=()=>{year--;renderYear()};
+$('#nextY').onclick=()=>{year++;renderYear()};
+$('#todayBtn').onclick=()=>{if($('#monthView').hidden){year=TY;renderYear();const c=document.querySelector(`.mini[data-m="${TM}"]`);c&&c.scrollIntoView({behavior:'smooth',block:'center'})}else{location.hash=`oy-${TY}-${TM+1}`}};
 $('#fab').onclick=()=>openForm({});
 $('#menuBtn').onclick=openMenu;
 
-(async()=>{render();await DB.open();try{books=await DB.all()}catch(e){books=[]}render()})();
+(async()=>{route(false);await DB.open();try{books=await DB.all()}catch(e){books=[]}route(false)})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>

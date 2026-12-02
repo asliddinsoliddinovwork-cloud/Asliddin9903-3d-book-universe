@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#069494"/>
-  <circle cx="430" cy="80" r="150" fill="#00F0FF" opacity=".25"/>
-  <rect x="96" y="388" width="320" height="22" rx="8" fill="#ffffff"/>
-  <rect x="120" y="176" width="72" height="212" rx="8" fill="#FF69B4"/>
-  <rect x="204" y="132" width="84" height="256" rx="8" fill="#ffffff"/>
-  <rect x="216" y="168" width="60" height="8" rx="4" fill="#069494"/>
-  <rect x="216" y="186" width="44" height="8" rx="4" fill="#069494"/>
-  <rect x="300" y="200" width="66" height="188" rx="8" fill="#00F0FF" transform="rotate(-10 333 388)"/>
+  <rect width="512" height="512" rx="112" fill="#ffffff"/>
+  <rect x="112" y="396" width="288" height="10" rx="5" fill="#000000"/>
+  <rect x="136" y="170" width="70" height="226" rx="6" fill="#000000"/>
+  <rect x="218" y="130" width="82" height="266" rx="6" fill="#3a3a3c"/>
+  <rect x="232" y="164" width="54" height="6" rx="3" fill="#ffffff"/>
+  <rect x="312" y="196" width="64" height="200" rx="6" fill="#d1d1d6" transform="rotate(-10 344 396)"/>
 </svg>
