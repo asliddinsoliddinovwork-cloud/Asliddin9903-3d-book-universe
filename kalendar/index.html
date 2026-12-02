@@ -23,7 +23,7 @@
    IDEA Apple Calendar: year view of mini months, month view of day cells, books as the events
    PICTURE the 12 mini calendars, each with its read books standing on a hairline shelf
    COLOUR pure white / pure black, system greys, black as the accent; red only for delete
-   TYPE SF Pro (system) with Inter fallback
+   TYPE SF Pro Display for titles, SF Pro Text for body (system font on Apple devices); Inter only where SF Pro is absent
    LAYOUT large title + glass controls, grid of months (2 phone, 3 at 640, 4 at 1000); floating glass dock */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--inv:light-dark(#ffffff,#000000);--g1:light-dark(rgba(60,60,67,.6),rgba(235,235,245,.6));--g2:light-dark(rgba(60,60,67,.3),rgba(235,235,245,.3));--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--fill:light-dark(#f2f2f7,#1c1c1e);--fill2:light-dark(#e5e5ea,#3a3a3c);--card:light-dark(#ffffff,#2c2c2e);--glass:light-dark(rgba(255,255,255,.62),rgba(40,40,42,.55));--glass-edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--red:light-dark(#ff3b30,#ff453a);--shadow:light-dark(rgba(0,0,0,.12),rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}
@@ -31,9 +31,10 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100svh}
+body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro","Inter",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100svh}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:25}
 button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3,.fab,.pill{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro","Inter",system-ui,sans-serif}
 button{cursor:pointer;border:0;background:none;padding:0}
 .pad{padding-left:max(4.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}
